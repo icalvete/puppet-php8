@@ -104,10 +104,16 @@ class php8::php8_fpm::config {
     unless  => "/bin/grep 'pm.max_requests = ${php8::php8_fpm::max_requests_fpm}' ${php8::common::php8_fpm_www_pool}"
   }
 
-    exec{ 'config_fpm_process_idle_timeout':
-      command => "/bin/sed -i -e \"s/;\?pm.process_idle_timeout = .*/pm.process_idle_timeout = 16s;/\" ${php8::common::php8_fpm_www_pool}",
-      unless  => "/bin/grep 'pm.process_idle_timeout = 16s;' ${php8::common::php8_fpm_www_pool}"
-    }
+  exec{ 'config_fpm_process_idle_timeout':
+    command => "/bin/sed -i -e \"s/;\?pm.process_idle_timeout = .*/pm.process_idle_timeout = 16s;/\" ${php8::common::php8_fpm_www_pool}",
+    unless  => "/bin/grep 'pm.process_idle_timeout = 16s;' ${php8::common::php8_fpm_www_pool}"
+  }
+
+  exec{ 'config_www_memory_limit_fpm':
+    command => "/bin/sed -i -e \"s/;\?php_admin_value\[memory_limit\] = .*/php_admin_value\[memory_limit\] = ${php8::memory_limit_fpm}/\" ${php8::common::php8_fpm_www_pool}",
+    unless  => "/bin/grep 'php_admin_value\[memory_limit\] = ${php8::memory_limit_fpm}' ${php8::common::php8_fpm_www_pool}"
+  }
+
 
   if $php8::opcache {
     augeas{'opcache_config_fpm':

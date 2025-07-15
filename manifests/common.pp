@@ -31,6 +31,10 @@ class php8::common inherits php8::params {
           $extension_dir     = '/usr/lib/php/20230831'
           $php8_modules = ["php8.${version}-curl","php8.${version}-mysql", "php8.${version}-mcrypt", "php8.${version}-gd", "php8.${version}-mbstring", "php8.${version}-bcmath", "php8.${version}-xml", "php8.${version}-sqlite3", "php8.${version}-zip", "php8.${version}-gmp", "php8.${version}-bz2",  "php8.${version}-mongodb", "php8.${version}-memcached", "php8.${version}-imagick", "php8.${version}-redis"]
         }
+        4: {
+          $extension_dir     = '/usr/lib/php/20240924'
+          $php8_modules = ["php8.${version}-curl","php8.${version}-mysql", "php8.${version}-mcrypt", "php8.${version}-gd", "php8.${version}-mbstring", "php8.${version}-bcmath", "php8.${version}-xml", "php8.${version}-sqlite3", "php8.${version}-zip", "php8.${version}-gmp", "php8.${version}-bz2",  "php8.${version}-mongodb", "php8.${version}-memcached", "php8.${version}-imagick", "php8.${version}-redis"]
+        }
       }
     }
     default: {
