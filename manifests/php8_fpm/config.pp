@@ -91,12 +91,12 @@ class php8::php8_fpm::config {
 
   exec{ 'config_fpm_syslog_facility':
     command => "/bin/sed -i -e \"s/;\?syslog.facility = .*/syslog.facility = ${php8::params::syslog_facility}/\" ${php8::common::php8_fpm_conf}",
-    unless  => "/bin/grep 'syslog.facility = ${php8::params::syslog_facility}'"
+    unless  => "/bin/grep '^syslog.facility = ${php8::params::syslog_facility}' ${php8::common::php8_fpm_conf}"
   }
 
   exec{ 'config_fpm_log_level':
     command => "/bin/sed -i -e \"s/;\?log_level = .*/log_level = ${php8::params::log_level}/\" ${php8::common::php8_fpm_conf}",
-    unless  => "/bin/grep 'log_level = ${php8::params::log_level}'"
+    unless  => "/bin/grep '^log_level = ${php8::params::log_level}' ${php8::common::php8_fpm_conf}"
   }
 
   exec{ 'config_fpm_max_requests':
